@@ -9,6 +9,7 @@ import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -25,9 +26,11 @@ public class BrokenLinksWithSoftAssertion2 {
 		driver.get("https://www.amazon.in/");
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		driver.manage().window().maximize();
+		JavascriptExecutor js= (JavascriptExecutor)driver;
+		js.executeScript("window.scrollBy(0,4500)");
 		
 		
-		List<WebElement> links=driver.findElements(By.xpath("//div[@id='navFooter']//a"));
+		List<WebElement> links=driver.findElements(By.xpath("//div[contains(@class,'navFooterVerticalRow')]//ul//li//a"));
 		 SoftAssert a =new SoftAssert();
 		 for(WebElement link:links)
 		 {
@@ -44,7 +47,7 @@ public class BrokenLinksWithSoftAssertion2 {
 	          
 	          System.out.println(respCode);
 	          
-	          a.assertTrue(respCode<400, "The link with text"+link.getText()+" is broken with code "+respCode);
+	          a.assertTrue(respCode<400, "The link with text "+link.getText()+" is broken with code "+respCode);
 			 
 			 
 			 
